@@ -1,2 +1,2 @@
 #### List of instructions
-* __Hyperledger HOWTOs__ [ENG](Hyperledger-HOWTOs) / [RU](Hyperledger-HOWTOs-(RU))
+* Hyperledger HOWTOs (In progress...) [ENG](Hyperledger-HOWTOs) / [RU](Hyperledger-HOWTOs-(RU))
