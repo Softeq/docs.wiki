@@ -1,6 +1,8 @@
 # 1. Setup development environment
-# 1.1. Tools
-# 1.1.1. Setup tools
+
+## 1.1. Tools
+
+### 1.1.1. Setup tools
 
 You need to have all of [this](https://hyperledger.github.io/composer/latest/installing/installing-prereqs.html) in order to continue with tools setup.
 
@@ -34,4 +36,33 @@ tar -xvf fabric-dev-servers.tar.gz
 ./downloadFabric.sh
 ```
 
-# 1.1.2. Start/stop fabric
+### 1.1.2. Start/stop fabric
+
+#### 1.1.2.1. Запуск
+
+```shell
+cd ~/fabric-tools
+./startFabric.sh
+
+#### 1.1.2.2. Добавление карточки админа
+
+```shell
+cd ~/fabric-tools
+./createPeerAdminCard.sh
+```
+
+#### 1.1.2.3. Остановка
+
+```shell
+cd ~/fabric-tools
+./stopFabric.sh
+```
+
+#### 1.1.2.4. Запуск песочницы
+
+```shell
+composer-playground
+```
+
+Sandbox will be available on [http://localhost:8080/login](http://localhost:8080/login)
+In order to work with it, you will need admin peer card
