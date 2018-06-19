@@ -38,27 +38,27 @@ tar -xvf fabric-dev-servers.tar.gz
 
 ### 1.1.2. Start/stop fabric
 
-#### 1.1.2.1. Запуск
+#### 1.1.2.1. Start
 
 ```shell
 cd ~/fabric-tools
 ./startFabric.sh
 
-#### 1.1.2.2. Добавление карточки админа
+#### 1.1.2.2. Add peer admin card
 
 ```shell
 cd ~/fabric-tools
 ./createPeerAdminCard.sh
 ```
 
-#### 1.1.2.3. Остановка
+#### 1.1.2.3. Stop
 
 ```shell
 cd ~/fabric-tools
 ./stopFabric.sh
 ```
 
-#### 1.1.2.4. Запуск песочницы
+#### 1.1.2.4. Start sandbox
 
 ```shell
 composer-playground
