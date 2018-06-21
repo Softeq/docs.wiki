@@ -267,52 +267,52 @@ npm install -g passport-google-oauth20
 
 Потом перейти в [консоль Google](https://console.developers.google.com/projectselector/apis/dashboard)
 Откроется такое окно. Нужно выбрать вариант Create.
-![img](img/hyperledger/image16.png)
+![img](img/hyperledger/image16.jpg)
 
 Ввести название приложения и нажать Create
-![img](img/hyperledger/image4.png)
+![img](img/hyperledger/image4.jpg)
 
 Далее нужно добавить апи для входа через Google+. Нажимаем __ENABLE APIS AND SERVICES__
-![img](img/hyperledger/image11.png)
+![img](img/hyperledger/image11.jpg)
 
 В строке поиска вводим "Google+"
-![img](img/hyperledger/image1.png
+![img](img/hyperledger/image1.jpg)
 
 Нажимаем на Google+ API
-![img](img/hyperledger/image5.png)
+![img](img/hyperledger/image5.jpg)
 
 Нажимаем ENABLE и ждем пока активируется (несколько секунд)
-![img](img/hyperledger/image7.png)
+![img](img/hyperledger/image7.jpg)
 
 Заходим в Credentials
-![img](img/hyperledger/image8.png)
+![img](img/hyperledger/image8.jpg)
 
 Выбираем вторую вкладку
-![img](img/hyperledger/image13.png)
+![img](img/hyperledger/image13.jpg)
 
 Вводим Product name (без этого не создаются ключи для логина)
-![img](img/hyperledger/image21.png)
+![img](img/hyperledger/image21.jpg)
 
 Выбираем первую вкладку на нажимаем Create credentials
-![img](img/hyperledger/image3.png)
+![img](img/hyperledger/image3.jpg)
 
 Выбираем пункт OAuth client ID
-![img](img/hyperledger/image19.png)
+![img](img/hyperledger/image19.jpg)
 
 Выбираем пункт Web applicaiton
-![img](img/hyperledger/image20.png)
+![img](img/hyperledger/image20.jpg)
 
 
 Вводим параметры
 __Authorized JavaScript Origins__: https://localhost:3000
 __Authorized redirect URIs__: https://localhost:3000/auth/google/callback 
-![img](img/hyperledger/image14.png)
+![img](img/hyperledger/image14.jpg)
 
 Должно получиться вот так
-![img](img/hyperledger/image17.png)
+![img](img/hyperledger/image17.jpg)
 
 Нажимаем Create и в появившемся окне копируем client ID и client secret
-![img](img/hyperledger/image10.png)
+![img](img/hyperledger/image10.jpg)
 
 Теперь нужно создать скрипт для запуска, введя в него правильные параметры (Client ID и Client Secret)
 
