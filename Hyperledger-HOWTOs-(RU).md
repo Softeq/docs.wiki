@@ -86,7 +86,7 @@ yo hyperledger-composer
 
 Далее есть варианты
 * __Angular__ - заготовка для веб проекта
-* __Business Network_ - проект, который будет деплоиться в fabric
+* __Business Network__ - проект, который будет деплоиться в fabric
 * __Model__ - модель данных
 
 ## 2.1. Модель
@@ -121,7 +121,7 @@ composer archive create -t dir -n softeq-stars/
 
 # 3. Развертывание приложения в dev окружении
 
-Далее будем считать что карточка админа уже создана и имеет название ___PeerAdmin@hlfv1___. Также будем считать что приложение уже собрано - пусть это будет версия 0.0.2 для softeq-stars (архив будет носить название ___softeq-stars@0.0.2.bna___
+Далее будем считать что карточка админа уже создана и имеет название ___PeerAdmin@hlfv1___. Также будем считать что приложение уже собрано - пусть это будет версия 0.0.2 для softeq-stars (архив будет носить название ___softeq-stars_@_0.0.2.bna___
 
 ## 3.1 Деплой и запуск
 
@@ -197,36 +197,45 @@ composer network ping -c admin@softeq-stars
 composer-rest-server -c admin@softeq-stars
 ```
 
-Сам сервер будет работать на http://localhost:3000
-Также будет доступен веб интерфейс для тесторования эндпоинтов по ссылке http://localhost:3000/explorer 
-если добавить ключ -t true - то будет https (c самоподписанным сертификатом)
-4.2 Настройка Passport (аутентификации на рест сервере)
+Сам сервер будет работать на [http://localhost:3000](http://localhost:3000)
+Также будет доступен веб интерфейс для тестирования эндпоинтов по ссылке [http://localhost:3000/explorer](http://localhost:3000/explorer)
+если добавить ключ ___-t true___ - то будет https (c самоподписанным сертификатом)
+
+## 4.2 Настройка Passport (аутентификации на рест сервере)
+
 Добавим аутентификацию на сервер. Используется библиотека Passport.
 Вначале нужно выбрать и поставить чем будем логиниться (стратегию)
-Варианты можно посмотреть тут http://www.passportjs.org/packages/ 
-4.2.1 GitHub
+Варианты можно посмотреть [тут](http://www.passportjs.org/packages/)
+
+### 4.2.1 GitHub
+
 Вначале нужно поставить коннектор для github
+
+```shell
 npm install -g passport-github
+```
 
 Потом нужно создать приложение в самом github. Зайти в профиль.
+![img](img/hyperledger/image12.png)
 
 В настройки
-
+![img](img/hyperledger/image22.png)
 
 Настройки разработчика
-
+![img](img/hyperledger/image15.png)
 
 Создать новое приложение
+![img](img/hyperledger/image9.png)
 
 Настроить приложение. Важно: нужно указать правильный callback URL 
-
-
-
+![img](img/hyperledger/image2.png)
 
 Скопировать Client ID и Client Secret. Они понадобятся в скрипте для запуска.
-
+![img](img/hyperledger/image18.png)
 
 Создать скрипт для запуска введя в него правильные параметры (Client ID и Client Secret)
+
+```shell
 #!/bin/bash
 export COMPOSER_CARD=admin@softeq-stars
 export COMPOSER_NAMESPACES=never
@@ -244,9 +253,11 @@ export COMPOSER_PROVIDERS='{
  }
 }'
 composer-rest-server -t true
+```
 
-Запустить скрипт. Теперь сервер доступен по адресу https://localhost:3000/explorer но запросы будут выдавать что нет авторизации. Для авторизации нужно перейти на страницу https://localhost:3000/auth/github и войти через github. Теперь запросы будут выполняться
-4.2.2 Google
+Запустить скрипт. Теперь сервер доступен по адресу [https://localhost:3000/explorer](https://localhost:3000/explorer) но запросы будут выдавать что нет авторизации. Для авторизации нужно перейти на страницу [https://localhost:3000/auth/github](https://localhost:3000/auth/github) и войти через github. Теперь запросы будут выполняться
+
+### 4.2.2 Google
 Вначале нужно поставить коннектор для google oauth2
 npm install -g passport-google-oauth20
 Потом перейти в консоль гугл https://console.developers.google.com/projectselector/apis/dashboard 
