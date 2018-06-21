@@ -2,7 +2,7 @@
 
 ## 1.1. Инструменты
 
-### 1.1.1 Подготовка
+### 1.1.1. Подготовка
 
 Перед установкой самих инструментов нужно поставить все что перечисленно по [ссылке](https://hyperledger.github.io/composer/latest/installing/installing-prereqs.html)
 
@@ -35,7 +35,7 @@ tar -xvf fabric-dev-servers.tar.gz
 ./downloadFabric.sh
 ```
 
-### 1.1.2 Управление контейнерами
+### 1.1.2. Управление контейнерами
 
 #### 1.1.2.1. Запуск
 
@@ -66,3 +66,16 @@ composer-playground
 
 Сама песочница доступна по адресу [http://localhost:8080/login](http://localhost:8080/login)
 Необходимо чтобы была как минимум одна карточка создана (хотя бы админа)
+
+
+1.2. IDE
+Рекомендуется использовать VSCode (https://code.visualstudio.com/)
+После установки нужно поставить плагин для Hyperledger. Для этого
+Запустить VSCode
+Нажать кнопку Extensions
+Набрать "composer" в строке поиска
+Нажать Install рядом с плагином Hyperledger Composer 
+
+После установки нажать кнопку Reload 
+
+
