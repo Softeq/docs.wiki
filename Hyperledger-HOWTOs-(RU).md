@@ -67,15 +67,15 @@ composer-playground
 Сама песочница доступна по адресу [http://localhost:8080/login](http://localhost:8080/login)
 Необходимо чтобы была как минимум одна карточка создана (хотя бы админа)
 
+## 1.2. IDE
 
-1.2. IDE
-Рекомендуется использовать VSCode (https://code.visualstudio.com/)
+Рекомендуется использовать [VSCode](https://code.visualstudio.com/)
 После установки нужно поставить плагин для Hyperledger. Для этого
-Запустить VSCode
-Нажать кнопку Extensions
-Набрать "composer" в строке поиска
-Нажать Install рядом с плагином Hyperledger Composer 
+* Запустить VSCode
+* Нажать кнопку Extensions
+* Набрать "composer" в строке поиска
+* Нажать Install рядом с плагином Hyperledger Composer 
 
-После установки нажать кнопку Reload 
+* После установки нажать кнопку Reload 
 
 
