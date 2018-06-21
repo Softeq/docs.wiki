@@ -425,8 +425,8 @@ composer identity issue --newUserId manager1 --participantId  com.softeq.stars.S
 
 * Переходим на [https://localhost:3000/auth/google](https://localhost:3000/auth/google) и производим вход
 * Будем перенаправлены на [https://localhost:3000/explorer](https://localhost:3000/explorer)
-* Скролим вниз до __Wallet__, раскрываем, выбираем метод __**POST** /wallet/import__
+* Скролим вниз до __Wallet__, раскрываем, выбираем метод __POST__ ___/wallet/import___
 * Выбираем файл ___manager1.card___ в поле __card__, и в поле __namе__ вводим ___manager1___
 * Нажимаем __Try it out__, должен быть код ответа 204
-* Выбираем например метод __**GET** /StarManager__ - теперь он должен срабатывать
+* Выбираем например метод __GET__ ___/StarManager___ - теперь он должен срабатывать
 
