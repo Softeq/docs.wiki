@@ -258,74 +258,65 @@ composer-rest-server -t true
 Запустить скрипт. Теперь сервер доступен по адресу [https://localhost:3000/explorer](https://localhost:3000/explorer) но запросы будут выдавать что нет авторизации. Для авторизации нужно перейти на страницу [https://localhost:3000/auth/github](https://localhost:3000/auth/github) и войти через github. Теперь запросы будут выполняться
 
 ### 4.2.2 Google
-Вначале нужно поставить коннектор для google oauth2
-npm install -g passport-google-oauth20
-Потом перейти в консоль гугл https://console.developers.google.com/projectselector/apis/dashboard 
-Откроется такое окно. Нужно выбрать вариант Create.
 
+Вначале нужно поставить коннектор для google oauth2
+
+```shell
+npm install -g passport-google-oauth20
+```
+
+Потом перейти в [консоль Google](https://console.developers.google.com/projectselector/apis/dashboard)
+Откроется такое окно. Нужно выбрать вариант Create.
+![img](img/hyperledger/image16.png)
 
 Ввести название приложения и нажать Create
+![img](img/hyperledger/image4.png)
 
-
-Далее нужно добавить апи для входа через Google+. Нажимаем ENABLE APIS AND SERVICES
-
-
+Далее нужно добавить апи для входа через Google+. Нажимаем __ENABLE APIS AND SERVICES__
+![img](img/hyperledger/image11.png)
 
 В строке поиска вводим "Google+"
-
-
-
-
-
-
+![img](img/hyperledger/image1.png
 
 Нажимаем на Google+ API
-
+![img](img/hyperledger/image5.png)
 
 Нажимаем ENABLE и ждем пока активируется (несколько секунд)
-
+![img](img/hyperledger/image7.png)
 
 Заходим в Credentials
-
+![img](img/hyperledger/image8.png)
 
 Выбираем вторую вкладку
-
-
-
-
-
-
-
+![img](img/hyperledger/image13.png)
 
 Вводим Product name (без этого не создаются ключи для логина)
-
-
+![img](img/hyperledger/image21.png)
 
 Выбираем первую вкладку на нажимаем Create credentials
-
+![img](img/hyperledger/image3.png)
 
 Выбираем пункт OAuth client ID
-
-
+![img](img/hyperledger/image19.png)
 
 Выбираем пункт Web applicaiton
+![img](img/hyperledger/image20.png)
 
 
-
 Вводим параметры
-Authorized JavaScript Origins: https://localhost:3000
- Authorized redirect URIs: https://localhost:3000/auth/google/callback 
+__Authorized JavaScript Origins__: https://localhost:3000
+__Authorized redirect URIs__: https://localhost:3000/auth/google/callback 
+![img](img/hyperledger/image14.png)
 
-
-
 Должно получиться вот так
-
+![img](img/hyperledger/image17.png)
 
 Нажимаем Create и в появившемся окне копируем client ID и client secret
+![img](img/hyperledger/image10.png)
 
-
-
 Теперь нужно создать скрипт для запуска, введя в него правильные параметры (Client ID и Client Secret)
+
+```shell
 export COMPOSER_CARD=admin@softeq-stars
 export COMPOSER_NAMESPACES=never
 export COMPOSER_AUTHENTICATION=true
@@ -343,12 +334,12 @@ export COMPOSER_PROVIDERS='{
  }
 }'
 composer-rest-server -t true
+```
 
-Запустить скрипт. Теперь сервер доступен по адресу https://localhost:3000/explorer но запросы будут выдавать что нет авторизации. Для авторизации нужно перейти на страницу https://localhost:3000/auth/google и войти через google+. Теперь запросы будут выполняться
+Запустить скрипт. Теперь сервер доступен по адресу [https://localhost:3000/explorer](https://localhost:3000/explorer) но запросы будут выдавать что нет авторизации. Для авторизации нужно перейти на страницу [https://localhost:3000/auth/google](https://localhost:3000/auth/google) и войти через google+. Теперь запросы будут выполняться
 
+## 4.3 Многопользовательский режим
 
-
-4.3 Многопользовательский режим
 В многопользовательском режиме карточки для каждого пользователя свои и импортируются через апи в базу. Будем использовать MongoDB. Вначале нужно ее установить (https://docs.mongodb.com/manual/installation/). Также возможно вам захочется посмотреть что находиться внутри базы - для этого можно использовать такой иснтрумент по ссылке https://robomongo.org/download 
 4.3.1 Установка коннектора
 Нужно поставить коннектор для рест сервера, чтобы он мог соединиться с базой
