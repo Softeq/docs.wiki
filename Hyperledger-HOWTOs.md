@@ -69,46 +69,46 @@ In order to work with it, you will need admin peer card
 
 ## 1.2. IDE
 
-Рекомендуется использовать [VSCode](https://code.visualstudio.com/)
-После установки нужно поставить плагин для Hyperledger. Для этого
-* Запустить VSCode
-* Нажать кнопку Extensions
-* Набрать "composer" в строке поиска
-* Нажать Install рядом с плагином Hyperledger Composer 
+One of the best IDE for Hyperledger is [VSCode](https://code.visualstudio.com/)
+After installing you need to setup Hyperledger plugin. To do this you need:
+* Run VSCode
+* Press __Extensions__ button
+* Enter "composer" in search line
+* Press __Install__ button near Hyperledger Composer plugin
 ![hyperledger plugin](img/hyperledger/image6.png)
-* После установки нажать кнопку Reload 
+* After installing press __Reload__ button
 
-# 2. Создание заготовки проекта
+# 2. Creating project boilerplate
 
 ```shell
 yo hyperledger-composer
 ```
 
-Далее есть варианты
-* __Angular__ - заготовка для веб проекта
-* __Business Network__ - проект, который будет деплоиться в fabric
-* __Model__ - модель данных
+Then you will see next options
+* __Angular__ - basic web application 
+* __Business Network__ - project to deploy in fabric
+* __Model__ - just data model
 
-## 2.1. Модель
+## 2.1. Model
 
-Создает только модель, не создает настройки для всего решения
-Выбираем __Model__
-Вводим название проекта (например softeq-stars), описание, имя автора, email, итд
-_Namespace_ - важный параметр, он будет префиксом для ассетов, транзакций итд.
-Создается простая модель - заглушка с примером участника, ассета и транзакции
+This option will create basic domain model but will not create any additional files for the business application.
+* Choose __Model__
+* Enter the project name (for ex. softeq-stars), description, author name, email, etc.
+* Enter _Namespace_ - it is an important value, this will be used as a prefix for all assets, transactions etc, just like package name for Java
+Then there will be created a simple model with some demo asset definition
 
 ## 2.2 Business Network
 
-Создает каркас приложения для HF
-* модель ___models/___
-* правила для ролей ___permissions.acl___
-* пример тестов ___test/___ и ___features/___
-* код транзакции ___lib/___
+Creates backbone for Hyperledger Fabric application
+* models ___models/___
+* access rules for diffrernt rolesправила для ролей ___permissions.acl___
+* tests examples ___test/___ and ___features/___
+* transaction code ___lib/___
 
 ## 2.3 Angular
-Создает каркас фронтенд приложения.
+Creates backbone for frontend application
 
-## 2.4 Упаковка приложения
+## 2.4 Packing application
 
 ```shell
 composer archive create -t dir -n softeq-stars/
@@ -117,9 +117,9 @@ composer archive create -t dir -n softeq-stars/
 * -t - sets type of packaging
 * -n - path to sources
 
-Теперь можно загрузить этот архив в песочницу и поиграть
+Now you can upload this archive into the sandbox and play around
 
-# 3. Развертывание приложения в dev окружении
+# 3. Deploying application in a development environment
 
 Далее будем считать что карточка админа уже создана и имеет название ___PeerAdmin@hlfv1___. Также будем считать что приложение уже собрано - пусть это будет версия 0.0.2 для softeq-stars (архив будет носить название ___softeq-stars_@_0.0.2.bna___
 
