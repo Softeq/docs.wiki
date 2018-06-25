@@ -121,61 +121,59 @@ Now you can upload this archive into the sandbox and play around
 
 # 3. Deploying application in a development environment
 
-Далее будем считать что карточка админа уже создана и имеет название ___PeerAdmin@hlfv1___. Также будем считать что приложение уже собрано - пусть это будет версия 0.0.2 для softeq-stars (архив будет носить название ___softeq-stars_@_0.0.2.bna___
+Let assume that we already have peer admin card with ___PeerAdmin@hlfv1___ name. Also, let say that we have already pack our application with version 0.0.2 for network softeq-stars (package will have name ___softeq-stars_@_0.0.2.bna___
 
-## 3.1 Деплой и запуск
+## 3.1 Deploy and run
 
-Установка версии - после этого можно будет только залить обновленную версию (удалить нельзя)
+After installing the first time we can then only update version and we can't remove
 
 ```shell
 composer network install -a softeq-stars@0.0.2.bna -c PeerAdmin@hlfv1
 ```
 
-Старт приложения (делается только один раз - потом только обновление)
+Start application (will be done only once and will produce network admin card)
 
 ```shell
 composer network start --networkName softeq-stars --networkVersion 0.0.2 --networkAdmin admin --networkAdminEnrollSecret adminpw --card PeerAdmin@hlfv1 --file networkadmin.card
 ```
 
-После этого будет сгенерирован файл - карта для доступа в сеть как админ
-
-Импортируем карту
+Importing card
 
 ```shell
 composer card import --file networkadmin.card
 ```
 
-## 3.2 Проверка 
+## 3.2  Check if all is up and runnning
 
-Проверим что карта импортирована
+First, check that card is installed
 
 ```shell
 composer card list
 ```
 
-Проверим что карта работает и ей можно подсоединиться к сети
+Now check that card is ok and we can connect using this card
 
 ```shell
 composer network ping -c admin@softeq-stars
 ```
 
-## 3.3 Обновление
+## 3.3 Updating
 
-Устанавливаем новую версию (заливаем)
+Uploading new version
 
 ```shell
 composer network install -a softeq-stars@0.0.2.bna -c PeerAdmin@hlfv1
 ```
 
-Даем команду обновиться до новой версии
+And posting command to update to the new version
 
 ```shell
 composer network upgrade -c PeerAdmin@hlfv1 -n softeq-stars -v 0.0.2
 ```
 
-## 3.4 Перезапуск
+## 3.4 Restart
 
-После остановки HF и повторного запуска приложение не будет ни установлено ни запущено. Нужно заново пройти все этапы. В дополнение перед импортом карты нужно удалить ранее добавленную.
+After stopping and then starting HF there will be no application installed so all steps should be done once more. 
 
 ```shell
 composer network install -a softeq-stars@0.0.2.bna -c PeerAdmin@hlfv1
@@ -185,9 +183,9 @@ composer card import --file networkadmin.card
 composer network ping -c admin@softeq-stars
 ```
 
-# 4. REST Сервер
+# 4. REST Server
 
-# 4.1 Однопользовательский режим без аутентификации
+# 4.1 Single user mode without authentification
 
 Сервер может работать в однопользовательском режиме и многопользовательском
 В однопользовательском - все команды будут выполняться от лица одного пользователя, чья карта была указана при старте
