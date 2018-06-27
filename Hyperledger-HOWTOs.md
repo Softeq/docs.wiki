@@ -143,7 +143,7 @@ Importing card
 composer card import --file networkadmin.card
 ```
 
-## 3.2  Check if all is up and runnning
+## 3.2  Check if all is up and running
 
 First, check that card is installed
 
@@ -187,51 +187,49 @@ composer network ping -c admin@softeq-stars
 
 # 4.1 Single user mode without authentification
 
-Сервер может работать в однопользовательском режиме и многопользовательском
-В однопользовательском - все команды будут выполняться от лица одного пользователя, чья карта была указана при старте
-Пример такого запуска:
+The server can work in single user mode and multi-user mode. In single user mode, all transactions will be done on behalf of the user whose card will be passed as startup param for server
+Example:
 
 ```shell
 composer-rest-server -c admin@softeq-stars
 ```
 
-Сам сервер будет работать на [http://localhost:3000](http://localhost:3000)
-Также будет доступен веб интерфейс для тестирования эндпоинтов по ссылке [http://localhost:3000/explorer](http://localhost:3000/explorer)
-если добавить ключ ___-t true___ - то будет https (c самоподписанным сертификатом)
+The server will be using [http://localhost:3000](http://localhost:3000)
+Also, there will be a web interface for endpoints testing [http://localhost:3000/explorer](http://localhost:3000/explorer)
+If we add startup key ___-t true___ - server will be using https (with a self-signed certificate)
 
-## 4.2 Настройка Passport (аутентификации на рест сервере)
+## 4.2 Setup Passport (authentification on REST server)
 
-Добавим аутентификацию на сервер. Используется библиотека Passport.
-Вначале нужно выбрать и поставить чем будем логиниться (стратегию)
-Варианты можно посмотреть [тут](http://www.passportjs.org/packages/)
+Let's add authentification on the server. The server is using Passport library.
+First, we need to select what we will use as login source (strategy). Options can be found [here](http://www.passportjs.org/packages/)
 
 ### 4.2.1 GitHub
 
-Вначале нужно поставить коннектор для github
+Setup github connector
 
 ```shell
 npm install -g passport-github
 ```
 
-Потом нужно создать приложение в самом github. Зайти в профиль.
+Then we need to create an application in github itself. Enter user profile.
 ![img](img/hyperledger/image12.png)
 
-В настройки
+Open settings
 ![img](img/hyperledger/image22.png)
 
-Настройки разработчика
+Developer settings
 ![img](img/hyperledger/image15.png)
 
-Создать новое приложение
+Create new application
 ![img](img/hyperledger/image9.png)
 
-Настроить приложение. Важно: нужно указать правильный callback URL 
+Setup application. Important: you need to set proper URL
 ![img](img/hyperledger/image2.png)
 
-Скопировать Client ID и Client Secret. Они понадобятся в скрипте для запуска.
+Copy Client ID and Client Secret. We will need it startup script.
 ![img](img/hyperledger/image18.png)
 
-Создать скрипт для запуска введя в него правильные параметры (Client ID и Client Secret)
+Create startup script using proper parameters (Client ID and Client Secret)
 
 ```shell
 #!/bin/bash
@@ -253,7 +251,7 @@ export COMPOSER_PROVIDERS='{
 composer-rest-server -t true
 ```
 
-Запустить скрипт. Теперь сервер доступен по адресу [https://localhost:3000/explorer](https://localhost:3000/explorer) но запросы будут выдавать что нет авторизации. Для авторизации нужно перейти на страницу [https://localhost:3000/auth/github](https://localhost:3000/auth/github) и войти через github. Теперь запросы будут выполняться
+Run script. Now the server is available by URL [https://localhost:3000/explorer](https://localhost:3000/explorer) but requests will be responding with error "not authorized". To authorize you need to open page [https://localhost:3000/auth/github](https://localhost:3000/auth/github) and log in using github. now requests will be running
 
 ### 4.2.2 Google
 
