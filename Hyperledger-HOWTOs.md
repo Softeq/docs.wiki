@@ -251,66 +251,66 @@ export COMPOSER_PROVIDERS='{
 composer-rest-server -t true
 ```
 
-Run script. Now the server is available by URL [https://localhost:3000/explorer](https://localhost:3000/explorer) but requests will be responding with error "not authorized". To authorize you need to open page [https://localhost:3000/auth/github](https://localhost:3000/auth/github) and log in using github. now requests will be running
+Run script. Now the server is available by URL [https://localhost:3000/explorer](https://localhost:3000/explorer) but requests will be responding with error "not authorized". To authorize you will need to open page [https://localhost:3000/auth/github](https://localhost:3000/auth/github) and log in using github. Now requests will be running
 
 ### 4.2.2 Google
 
-Вначале нужно поставить коннектор для google oauth2
+First, we need to setup connector for google oauth2
 
 ```shell
 npm install -g passport-google-oauth20
 ```
 
-Потом перейти в [консоль Google](https://console.developers.google.com/projectselector/apis/dashboard)
-Откроется такое окно. Нужно выбрать вариант Create.
+Then open [Google console](https://console.developers.google.com/projectselector/apis/dashboard)
+You will see such window. Choose __Create__.
 ![img](img/hyperledger/image16.jpg)
 
-Ввести название приложения и нажать Create
+Enter the project name and press Create
 ![img](img/hyperledger/image4.jpg)
 
-Далее нужно добавить апи для входа через Google+. Нажимаем __ENABLE APIS AND SERVICES__
+Then you need to add API for Google+ login. Press __ENABLE APIS AND SERVICES__
 ![img](img/hyperledger/image11.jpg)
 
-В строке поиска вводим "Google+"
+Serach for "Google+"
 ![img](img/hyperledger/image1.jpg)
 
-Нажимаем на Google+ API
+Press Google+ API
 ![img](img/hyperledger/image5.jpg)
 
-Нажимаем ENABLE и ждем пока активируется (несколько секунд)
+Press ENABLE and wait while process ends (several seconds)
 ![img](img/hyperledger/image7.jpg)
 
-Заходим в Credentials
+Open Credentials
 ![img](img/hyperledger/image8.jpg)
 
-Выбираем вторую вкладку
+Choosse second tab
 ![img](img/hyperledger/image13.jpg)
 
-Вводим Product name (без этого не создаются ключи для логина)
+Enter Product name (login keys can't be created without it)
 ![img](img/hyperledger/image21.jpg)
 
-Выбираем первую вкладку на нажимаем Create credentials
+Choose first tab abd press Create credentials
 ![img](img/hyperledger/image3.jpg)
 
-Выбираем пункт OAuth client ID
+Choose OAuth client ID
 ![img](img/hyperledger/image19.jpg)
 
-Выбираем пункт Web applicaiton
+Then choose Web applicaiton
 ![img](img/hyperledger/image20.jpg)
 
 
-Вводим параметры
+Enter values
 __Authorized JavaScript Origins__: https://localhost:3000
 __Authorized redirect URIs__: https://localhost:3000/auth/google/callback 
 ![img](img/hyperledger/image14.jpg)
 
-Должно получиться вот так
+You will get something like this
 ![img](img/hyperledger/image17.jpg)
 
-Нажимаем Create и в появившемся окне копируем client ID и client secret
+Press Create and in opened windows copy client ID and client secret
 ![img](img/hyperledger/image10.jpg)
 
-Теперь нужно создать скрипт для запуска, введя в него правильные параметры (Client ID и Client Secret)
+Create startup script using proper parameters (Client ID and Client Secret)
 
 ```shell
 export COMPOSER_CARD=admin@softeq-stars
@@ -332,7 +332,7 @@ export COMPOSER_PROVIDERS='{
 composer-rest-server -t true
 ```
 
-Запустить скрипт. Теперь сервер доступен по адресу [https://localhost:3000/explorer](https://localhost:3000/explorer) но запросы будут выдавать что нет авторизации. Для авторизации нужно перейти на страницу [https://localhost:3000/auth/google](https://localhost:3000/auth/google) и войти через google+. Теперь запросы будут выполняться
+Run script. Now the server is available by URL [https://localhost:3000/explorer](https://localhost:3000/explorer) but requests will be responding with error "not authorized". To authorize you need to open page [https://localhost:3000/auth/github](https://localhost:3000/auth/google) and log in using google+. Now requests will be running
 
 ## 4.3 Многопользовательский режим
 
