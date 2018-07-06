@@ -334,27 +334,27 @@ composer-rest-server -t true
 
 Run script. Now the server is available by URL [https://localhost:3000/explorer](https://localhost:3000/explorer) but requests will be responding with error "not authorized". To authorize you need to open page [https://localhost:3000/auth/github](https://localhost:3000/auth/google) and log in using google+. Now requests will be running
 
-## 4.3 Многопользовательский режим
+## 4.3 Multi-user mode
 
-В многопользовательском режиме карточки для каждого пользователя свои и импортируются через апи в базу. Будем использовать MongoDB. Вначале нужно ее [установить](https://docs.mongodb.com/manual/installation/). Также возможно вам захочется посмотреть что находиться внутри базы - для этого можно использовать такой [инструмент](https://robomongo.org/download)
+In multi-user mode, users are using their own cards to perform a request to HF. Cards are imported using special wallet API and are saved by REST server, usually in a database. We will use in or example MongoDВ. First, we need to install it from [here](https://docs.mongodb.com/manual/installation/). Also, you may want to look into database 0 you can use [this tool](https://robomongo.org/download)
 
-### 4.3.1 Установка коннектора
+### 4.3.1 Setting up connector
 
-Нужно поставить коннектор для рест сервера, чтобы он мог соединиться с базой
+We need the connector for REST server in order to connect to the database server
 
 ```shell
 npm install -g loopback-connector-mongodb
 ```
 
-### 4.3.2 Подготовка базы
+### 4.3.2 Preparing database
 
-Запуск MongoDB (предполагается что папка data уже создана там где происходит запуск, можно не указывать путь - тогда будет использован по умолчанию)
+Start MongoDB (assuming that _data_ folder is already created in the current working directory. If we would not pass a path to the folder - Mongo will use default folder)
 
 ```shell
 mongod --dbpath ./data/
 ```
 
-Теперь нужно создать базу и добавить в нее пользователя для авторизации. Скрипт нужно скопировать в терминал или выполнить пошагово
+Now we need to create a database and add a user for authorization. You can copy and paste this line in terminal or run it line-by-line
 
 ```mongo 
 mongo
@@ -369,9 +369,9 @@ db.createUser(
 exit
 ```
 
-### 4.3.3 Запуск рест сервера в многопользовательском режиме
+### 4.3.3 Starting REST server in multi-user mode
 
-Для запуска рест сервера можно использовать следующий скрипт
+Here is the script for staring REST server
 
 ```shell
 #!/bin/bash
@@ -406,22 +406,22 @@ export COMPOSER_PROVIDERS='{
 composer-rest-server -t true
 ```
 
-### 4.3.4 Создание карточки для пользователя
+### 4.3.4 Creating a card for user
 
-Чтобы добавить нового участника (participant) и создать для него карточку нужно выполнить следующие команды
+To add new participant and issue card for this participant we need to run next commands
 
 ```shell
 composer participant add -d '{"$class":"com.softeq.stars.StarManager", "userId":"manager1","firstName":"Vasily","lastName":"Hodin", "email": "vasily.hodin@softeq.com"}' -c admin@softeq-stars
 composer identity issue --newUserId manager1 --participantId  com.softeq.stars.StarManager#manager1 --card admin@softeq-stars --file manager1.card
 ```
 
-Будет создан файл manager1.card  который теперь можно импортировать через REST API (/wallet)
+THere will be created file manager1.card  which we can now import using REST API (/wallet)
 
-Чтобы проверить через эксплорер последовательность действий такая:
+Here is steps to test it using REST explorer:
 
-* Переходим на [https://localhost:3000/auth/google](https://localhost:3000/auth/google) и производим вход
-* Будем перенаправлены на [https://localhost:3000/explorer](https://localhost:3000/explorer)
-* Скролим вниз до __Wallet__, раскрываем, выбираем метод __POST__ ___/wallet/import___
-* Выбираем файл ___manager1.card___ в поле __card__, и в поле __namе__ вводим ___manager1___
-* Нажимаем __Try it out__, должен быть код ответа 204
-* Выбираем например метод __GET__ ___/StarManager___ - теперь он должен срабатывать
+* Open [https://localhost:3000/auth/google](https://localhost:3000/auth/google) and login
+* We will be redirected to [https://localhost:3000/explorer](https://localhost:3000/explorer)
+* Scroll down to __Wallet__, expand, choose method __POST__ ___/wallet/import___
+* Open file ___manager1.card___ in  __card__ field, and in __namе__ field enter ___manager1___
+* Press __Try it out__, you will see response code 204
+* Now choose for exmple method __GET__ ___/StarManager___ - it should work now
