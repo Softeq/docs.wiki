@@ -205,7 +205,7 @@ First, we need to select what we will use as a login source (strategy). Options 
 
 ### 4.2.1 GitHub
 
-Setup GitHub connector
+Setup a GitHub connector
 
 ```shell
 npm install -g passport-github
