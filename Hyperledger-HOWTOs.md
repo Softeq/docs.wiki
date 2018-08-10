@@ -73,7 +73,7 @@ One of the best IDE for Hyperledger is [VSCode](https://code.visualstudio.com/)
 After installing you need to setup Hyperledger plugin. To do this you need:
 * Run VSCode
 * Press __Extensions__ button
-* Enter "composer" in search line
+* Enter "composer" in the search line
 * Press __Install__ button near Hyperledger Composer plugin
 ![hyperledger plugin](img/hyperledger/image6.png)
 * After installing press __Reload__ button
@@ -84,14 +84,14 @@ After installing you need to setup Hyperledger plugin. To do this you need:
 yo hyperledger-composer
 ```
 
-Then you will see next options
+Then you will see the next options
 * __Angular__ - basic web application 
 * __Business Network__ - project to deploy in fabric
 * __Model__ - just data model
 
 ## 2.1. Model
 
-This option will create basic domain model but will not create any additional files for the business application.
+This option will create a basic domain model but will not create any additional files for the business application.
 * Choose __Model__
 * Enter the project name (for ex. softeq-stars), description, author name, email, etc.
 * Enter _Namespace_ - it is an important value, this will be used as a prefix for all assets, transactions etc, just like package name for Java
@@ -201,17 +201,17 @@ If we add startup key ___-t true___ - server will be using https (with a self-si
 ## 4.2 Setup Passport (authentification on REST server)
 
 Let's add authentification on the server. The server is using Passport library.
-First, we need to select what we will use as login source (strategy). Options can be found [here](http://www.passportjs.org/packages/)
+First, we need to select what we will use as a login source (strategy). Options can be found [here](http://www.passportjs.org/packages/)
 
 ### 4.2.1 GitHub
 
-Setup github connector
+Setup GitHub connector
 
 ```shell
 npm install -g passport-github
 ```
 
-Then we need to create an application in github itself. Enter user profile.
+Then we need to create an application in GitHub itself. Enter the user profile.
 ![img](img/hyperledger/image12.png)
 
 Open settings
@@ -229,7 +229,7 @@ Setup application. Important: you need to set proper URL
 Copy Client ID and Client Secret. We will need it startup script.
 ![img](img/hyperledger/image18.png)
 
-Create startup script using proper parameters (Client ID and Client Secret)
+Create a startup script using proper parameters (Client ID and Client Secret)
 
 ```shell
 #!/bin/bash
@@ -251,7 +251,7 @@ export COMPOSER_PROVIDERS='{
 composer-rest-server -t true
 ```
 
-Run script. Now the server is available by URL [https://localhost:3000/explorer](https://localhost:3000/explorer) but requests will be responding with error "not authorized". To authorize you will need to open page [https://localhost:3000/auth/github](https://localhost:3000/auth/github) and log in using github. Now requests will be running
+Run script. Now the server is available by URL [https://localhost:3000/explorer](https://localhost:3000/explorer) but requests will be responding with error "not authorized". To authorize you will need to open page [https://localhost:3000/auth/github](https://localhost:3000/auth/github) and log in using GitHub. Now requests will be running
 
 ### 4.2.2 Google
 
@@ -310,7 +310,7 @@ You will get something like this
 Press Create and in opened windows copy client ID and client secret
 ![img](img/hyperledger/image10.jpg)
 
-Create startup script using proper parameters (Client ID and Client Secret)
+Create a startup script using proper parameters (Client ID and Client Secret)
 
 ```shell
 export COMPOSER_CARD=admin@softeq-stars
@@ -332,7 +332,7 @@ export COMPOSER_PROVIDERS='{
 composer-rest-server -t true
 ```
 
-Run script. Now the server is available by URL [https://localhost:3000/explorer](https://localhost:3000/explorer) but requests will be responding with error "not authorized". To authorize you need to open page [https://localhost:3000/auth/github](https://localhost:3000/auth/google) and log in using google+. Now requests will be running
+Run script. Now the server is available by URL [https://localhost:3000/explorer](https://localhost:3000/explorer) but requests will be responding with error "not authorized". In order to authorize open page [https://localhost:3000/auth/github](https://localhost:3000/auth/google) and log in using google+. Now requests will be running
 
 ## 4.3 Multi-user mode
 
